@@ -3,7 +3,7 @@ const EventEmitter = require('events');
 const fs = require('fs');
 const path = require('path');
 const { t, hasKey } = require('./i18n');
-const { batchDir, tmpBase, rmrf } = require('./batches');
+const { batchDir, JOB_ROOT, rmrf } = require('./batches');
 
 const JOB_TIMEOUT_MS = 10 * 60 * 1000;
 const KEEP_FAILED = 5;
@@ -63,7 +63,7 @@ function createQueue(opts) {
     if (!appPath) throw new JobError('ILLUSTRATOR_NOT_FOUND', t(lang, 'err.ILLUSTRATOR_NOT_FOUND'));
 
     const stamp = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-    const jobDir = path.join(tmpBase(), 'json-maclane', stamp);
+    const jobDir = path.join(JOB_ROOT, stamp);
     qlog('job ' + stamp + ' start: ' + manifest.frame.name + ' (' + Object.keys(files).length + ' files, dir ' + jobDir + ')');
     fs.mkdirSync(jobDir, { recursive: true });
     let ok = false;

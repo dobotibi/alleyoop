@@ -10,6 +10,7 @@ function tmpBase() {
   try { return fs.realpathSync.native(os.tmpdir()); } catch (e) { return os.tmpdir(); }
 }
 const STAGING_ROOT = path.join(tmpBase(), 'json-maclane-batches');
+const JOB_ROOT = path.join(tmpBase(), 'json-maclane');
 
 // rm -rf with retries (Windows antivirus / Illustrator can hold handles briefly: EBUSY/EPERM).
 function rmrf(d) {
@@ -22,15 +23,19 @@ const MAX_AGE_MS = 24 * 3600 * 1000;
 
 const batchDir = (id) => path.join(STAGING_ROOT, id);
 
+// Deletes temporary exports older than 24 h: failed or interrupted jobs and batches that were never saved.
+// The privacy page promises this limit; main.js runs it at start and every hour.
 function cleanupOld() {
-  let names = [];
-  try { names = fs.readdirSync(STAGING_ROOT); } catch (e) { return 0; }
   let n = 0;
-  for (const name of names) {
-    const d = path.join(STAGING_ROOT, name);
-    try {
-      if (Date.now() - fs.statSync(d).mtimeMs > MAX_AGE_MS) { rmrf(d); n++; }
-    } catch (e) { /* ignore */ }
+  for (const root of [JOB_ROOT, STAGING_ROOT]) {
+    let names = [];
+    try { names = fs.readdirSync(root); } catch (e) { continue; }
+    for (const name of names) {
+      const d = path.join(root, name);
+      try {
+        if (Date.now() - fs.statSync(d).mtimeMs > MAX_AGE_MS && rmrf(d)) n++;
+      } catch (e) { /* ignore */ }
+    }
   }
   return n;
 }
@@ -88,4 +93,4 @@ async function finishBatch(opts) {
   return res;
 }
 
-module.exports = { tmpBase, rmrf, STAGING_ROOT, BATCH_ID_RE, batchDir, cleanupOld, finishBatch };
+module.exports = { tmpBase, rmrf, STAGING_ROOT, JOB_ROOT, BATCH_ID_RE, batchDir, cleanupOld, finishBatch };

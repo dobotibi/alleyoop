@@ -152,6 +152,7 @@ app.whenReady().then(async () => {
   app.setLoginItemSettings({ openAtLogin: !!settings.get().launchAtLogin });
 
   cleanupOld();
+  setInterval(cleanupOld, 3600 * 1000);
   queue = createQueue({
     getSettings: settings.get,
     resolveIllustrator,

@@ -83,6 +83,7 @@ Tests (no Illustrator needed):
 ```bash
 node tests/naming.test.js
 node tests/win/win-adapter.test.js
+node tests/cleanup.test.js
 ```
 
 ## Support
@@ -91,7 +92,9 @@ Alleyoop is free, and it stays free. If it saved you a few hours, you can buy me
 
 ## Privacy
 
-Alleyoop and Dunk send nothing to the internet. The plugin only talks to Dunk on `localhost`. No analytics, no account. Details: [privacy](https://dobotibi.github.io/alleyoop/privacy.html).
+Alleyoop and Dunk don't send your frames to any server. The plugin only talks to Dunk on `localhost`, on your own computer. No analytics, no account.
+
+Temporary exports are deleted right after a successful job. If a job fails or is interrupted, they are deleted after 24 hours (or the next time Dunk starts, if it was closed). Details: [privacy](https://dobotibi.github.io/alleyoop/privacy.html).
 
 ## License
 

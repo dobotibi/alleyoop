@@ -18,20 +18,38 @@
 <body>
 <main>
   <h1>Privacy</h1>
-  <p class="d">Alleyoop (Figma plugin) and Dunk (helper app). Last updated: 23 November 2026.</p>
+  <p class="d">Alleyoop (Figma plugin) and Dunk (helper app). Last updated: 23 December 2026. Applies to Dunk 1.3.1 and newer.</p>
 
   <h2>Short version</h2>
-  <p>Nothing leaves your computer. No account, no analytics, no tracking, no server.</p>
+  <p>Alleyoop and Dunk don't send your frames to any server. Everything happens on your own computer. No account, no analytics, no tracking. Temporary exports are deleted right after a successful job. If a job fails, they are deleted after 24 hours.</p>
 
   <h2>What the plugin reads</h2>
   <p>Only the frames you select and click to send. It exports them as PDF, SVG and PNG files, together with a small description (layer names, sizes, positions).</p>
 
   <h2>Where it goes</h2>
-  <p>The plugin sends these files to Dunk at <code>http://localhost:47800</code>. This address is your own computer. Dunk accepts requests only from your machine and only from Figma.</p>
-  <p>Dunk writes the files to a temporary folder, lets Adobe Illustrator build the .ai file, and saves it to the folder you chose. Temporary files are deleted after a successful job. After a failed job the last few are kept on your computer, so you can send them with a bug report if you want.</p>
+  <p>The plugin sends these files to Dunk at <code>http://localhost:47800</code>. This address is your own computer. Dunk listens only on your own computer, so other computers can't reach it.</p>
+  <p>Dunk writes the files to a temporary folder on your computer, lets Adobe Illustrator build the .ai file, and saves it to the folder you chose.</p>
+  <p>There is no server behind Alleyoop. I don't receive your files, and I can't see them. Nobody else gets them from Alleyoop or Dunk.</p>
 
-  <h2>What is stored</h2>
-  <p>The plugin remembers your settings (language, text mode, save mode) in Figma's local plugin storage. Dunk keeps its settings and a log file in its application folder on your computer. Nothing is sent anywhere.</p>
+  <h2>Temporary files, and when they are deleted</h2>
+  <ul>
+    <li><b>In Figma:</b> the plugin makes a temporary copy of the frame for the export and removes it when the export ends. If you close the plugin in the middle of an export, this copy can stay on the page. You can simply delete it. The exported files are only in memory. The plugin doesn't save them.</li>
+    <li><b>After a successful job:</b> Dunk deletes the temporary PDF, SVG and PNG files right away.</li>
+    <li><b>After a failed or interrupted job:</b> the files stay in the temporary folder for 24 hours, so you can find out what went wrong. Then Dunk deletes them. It keeps the last 5 failed jobs at most while it runs.</li>
+    <li><b>If you choose the folder at the end:</b> the finished .ai files wait in the temporary folder until you choose. Then Dunk moves them to your folder. If you never finish, they are deleted after 24 hours.</li>
+  </ul>
+  <p>Dunk checks for old files when it starts and every hour while it runs. If Dunk is closed, the old files are deleted the next time it starts. You can also delete them yourself any time: they are in the <code>json-maclane</code> and <code>json-maclane-batches</code> folders of your system's temporary folder.</p>
+
+  <h2>What stays on your computer</h2>
+  <ul>
+    <li><b>Your .ai files,</b> in the folder you chose. They are yours, Dunk doesn't clean them up. If you export a frame with the same name again, the new file replaces the old one. If that folder is synced or shared (iCloud, Dropbox, a network drive), that service gets the files too. That is your own setup, not Alleyoop.</li>
+    <li><b>Settings.</b> The plugin remembers the language, text mode and save mode in Figma's local plugin storage. Dunk keeps its settings in its application folder.</li>
+    <li><b>A log file</b> in Dunk's application folder. It has frame names, file paths and error messages, but not the design itself. It is 20 MB at most, then the oldest part is deleted. You can open the folder from the Dunk menu and delete it any time.</li>
+  </ul>
+  <p>To remove everything, quit Dunk, move it to the Trash, and delete the <code>Dunk</code> folder in <code>~/Library/Application Support</code>.</p>
+
+  <h2>Links</h2>
+  <p>The download and the coffee buttons open a website in your browser, only when you click them. They don't send any frame data.</p>
 
   <h2>Contact</h2>
   <p>Questions: open an issue at <a href="https://github.com/dobotibi/alleyoop/issues">github.com/dobotibi/alleyoop</a>. The code is open, you can check all of this there.</p>
